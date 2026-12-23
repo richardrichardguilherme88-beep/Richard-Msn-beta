@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Richard MSN</title>
+<style>
+body{margin:0;background:#ddd;font-family:Arial}
+header{
+ background:linear-gradient(90deg,#164b9c,#9bd5ff);
+ color:white;padding:20px;font-size:26px;
+ font-weight:bold
+}
+main{padding:15px;background:white}
+#chat{
+ height:55vh;overflow-y:auto;
+ border:2px solid #aaa;padding:10px
+}
+input{padding:13px;width:65%}
+button{
+ padding:13px;background:#2878c9;
+ color:white;border:0
+}
+.msg{
+ background:#d8ebff;padding:10px;
+ margin:8px;border-radius:10px
+}
+</style>
+</head>
+<body>
+
+<header>💬 Richard MSN</header>
+
+<main>
+<h3>🟢 Bem-vindo ao Richard MSN!</h3>
+<p>Conversa</p>
+
+<div id="chat">
+<div class="msg">Richard MSN: Olá! 👋</div>
+</div>
+
+<input id="msg" placeholder="Digite sua mensagem...">
+<button onclick="enviar()">Enviar</button>
+
+</main>
+
+<script>
+function enviar(){
+ const campo=document.getElementById("msg");
+ const texto=campo.value.trim();
+
+ if(!texto)return;
+
+ const item=document.createElement("div");
+ item.className="msg";
+ item.textContent="Você: "+texto;
+
+ document.getElementById("chat").appendChild(item);
+ campo.value="";
+}
+</script>
+
+</body>
+</html>

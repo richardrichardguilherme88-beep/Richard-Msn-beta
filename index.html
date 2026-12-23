@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Richard MSN</title>
+<style>
+body{margin:0;background:#ddd;font-family:Arial}
+header{background:linear-gradient(90deg,#164b9c,#91caff);color:white;padding:20px;font-size:27px;font-weight:bold}
+nav{padding:15px;background:#eee;font-size:20px}
+.toolbar{display:flex;justify-content:space-around;background:#ddd;padding:15px}
+.toolbar button{border:0;background:none;font-size:16px}
+main{background:white;margin:12px;padding:18px;border:2px solid #aaa}
+input{display:block;width:95%;padding:14px;margin:12px 0;font-size:16px}
+.action{padding:12px;background:#8fc5f5;border:1px solid #4779a5;font-size:16px}
+footer{text-align:center;background:white;padding:20px;font-size:22px}
+</style>
+</head>
+<body>
+
+<header>👤 Richard msn</header>
+<nav>File　 View　 Tools　 Help</nav>
+
+<div class="toolbar">
+<button>👤<br>Add</button>
+<button>💬<br>Send</button>
+<button>🟢<br>Status</button>
+<button>🌎<br>Web</button>
+</div>
+
+<main>
+<h2>🔐 Richard MSN Login</h2>
+
+<input id="name" placeholder="Seu nome">
+<input id="email" type="email" placeholder="Seu e-mail">
+<input id="password" type="password" placeholder="Sua senha">
+
+<button class="action" onclick="entrar()">Criar conta</button>
+<button class="action" onclick="entrar()">Entrar</button>
+
+<p id="status">Entre ou crie sua conta.</p>
+</main>
+
+<footer>🌎 💬 Richard msn</footer>
+
+<script>
+function entrar(){
+ const nome=document.getElementById("name").value.trim();
+ const email=document.getElementById("email").value.trim();
+ const senha=document.getElementById("password").value;
+
+ if(!nome){
+  alert("Digite seu nome!");
+  return;
+ }
+
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  alert("Digite um e-mail válido!");
+  return;
+ }
+
+ if(!senha){
+  alert("Digite sua senha!");
+  return;
+ }
+
+ localStorage.setItem("richard_nome",nome);
+ window.location.href="index2.html";
+}
+</script>
+
+</body>
+</html>
